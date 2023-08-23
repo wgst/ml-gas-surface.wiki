@@ -9,7 +9,6 @@ The adaptive sampling procedure for gas-surface dynamics is described [here](htt
 ## Clustering
 
 ```py
-
 import matplotlib
 import matplotlib.pyplot as plt
 from ase.io import write, read
@@ -61,12 +60,11 @@ plt.xlabel("PCA components")
 plt.ylabel("Variance ratio")
 
 plt.bar(np.arange(10),pca.explained_variance_ratio_, edgecolor='black')
-
 ```
+
 <img src="https://github.com/wgst/ml-gas-surface/blob/main/docs/images/plot_PCA_h2cu111_E_all_v0.png?raw=true" width="500">
 
 ```py
-
 descr = X_new[:,:2]
 fig, ax = plt.subplots(1, 1)
 
@@ -83,7 +81,6 @@ plt.show()
 <img src="https://github.com/wgst/ml-gas-surface/blob/main/docs/images/plot_PCA_h2cu111_E_all_v0.png?raw=true" width="500">
 
 ```py
-
 from sklearn.cluster import MiniBatchKMeans
 
 niter = 1000000
