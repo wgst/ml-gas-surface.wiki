@@ -1,0 +1,1 @@
+In order to run MD simulation, we have to connect our ML model with the MD infrastructure. In our case, we use [https://github.com/NQCD/NQCDynamics.jl](NQCDynamics.jl) to run dynamics.
