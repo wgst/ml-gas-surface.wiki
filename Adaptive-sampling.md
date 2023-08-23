@@ -3,4 +3,4 @@ The adaptive sampling procedure for gas-surface dynamics is described [here](htt
 
 ![Adaptive sampling for machine learning interatomic potentials](https://github.com/wgst/ml-gas-surface/blob/main/docs/images/adaptive_sampling_scheme.png?raw=true|width=0.5px)
 
-<img src='[figure/rstudio.png](https://github.com/wgst/ml-gas-surface/blob/main/docs/images/adaptive_sampling_scheme.png?raw=true)' width='25'>
+<img src="https://github.com/wgst/ml-gas-surface/blob/main/docs/images/adaptive_sampling_scheme.png?raw=true" width="48">
