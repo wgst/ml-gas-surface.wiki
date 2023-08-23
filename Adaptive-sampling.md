@@ -1,12 +1,18 @@
-The adaptive sampling procedure for gas-surface dynamics is described [here](https://arxiv.org/abs/2305.10873). We will briefly describe the process here, starting with the scheme shown below.
-
-
+The adaptive sampling procedure for gas-surface dynamics is described by [Stark et al.](https://arxiv.org/abs/2305.10873). We will briefly describe the process here, starting with the scheme shown below.
 
 <img src="https://github.com/wgst/ml-gas-surface/blob/main/docs/images/adaptive_sampling_scheme.png?raw=true" width="500">
 
-## High-energy structure search
+## Initial database
 
-## Clustering
+## Training MLIPs
+In order to go to the next step of adaptive sampling, we need to train at least 3 MLIPs. Usually, this can be done by just training on different random training-validation-test splits.
+
+## High-energy structure search (Julia code)
+After training the models, we can finally start searching for high-error structures in our system. An excellent environment to run such simulations is [NQCDynamics.jl](https://github.com/NQCD/NQCDynamics.jl/) within [Julia](https://julialang.org).
+
+## Clustering (Python code)
+The database of high-error structures usually contains too many data points. Fortunately, clustering methods, such as k-means, can help to find the most informative data points and add only them to our database.
+
 ### Import database with high-error structures
 
 ```py
