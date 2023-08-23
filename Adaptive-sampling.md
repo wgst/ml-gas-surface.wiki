@@ -9,6 +9,7 @@ The adaptive sampling procedure for gas-surface dynamics is described [here](htt
 ## Clustering
 
 ```py
+
 import matplotlib
 import matplotlib.pyplot as plt
 from ase.io import write, read
@@ -65,6 +66,7 @@ plt.bar(np.arange(10),pca.explained_variance_ratio_, edgecolor='black')
 <img src="https://github.com/wgst/ml-gas-surface/blob/main/docs/images/plot_PCA_h2cu111_E_all_v0.png?raw=true" width="500">
 
 ```py
+
 descr = X_new[:,:2]
 fig, ax = plt.subplots(1, 1)
 
@@ -79,6 +81,7 @@ plt.show()
 ```
 
 <img src="https://github.com/wgst/ml-gas-surface/blob/main/docs/images/plot_PCA_h2cu111_E_all_v0.png?raw=true" width="500">
+
 ```py
 
 from sklearn.cluster import MiniBatchKMeans
@@ -94,9 +97,11 @@ km = kmeans.fit(np.array(descr).reshape(-1,1))
 # Use the clustering model to predict the cluster number of each data point
 indices = km.fit_predict(descr)
 ```
+
 ### Finding centers of clusters
 
 ```py
+
 from sklearn.metrics.pairwise import pairwise_distances_argmin
 
 centroid = kmeans.cluster_centers_
@@ -133,6 +138,7 @@ fig.set_figwidth(6.0)
 plt.show()
 ```
 <img src="https://github.com/wgst/ml-gas-surface/blob/main/docs/images/plot_PC1PC2_h2cu111_E_all_v0_no_cen.png?raw=true" width="500">
+
 ```py
 
 fig, ax = plt.subplots(1, 1)
@@ -150,12 +156,14 @@ plt.show()
 
 ```
 <img src="https://github.com/wgst/ml-gas-surface/blob/main/docs/images/plot_PC1PC2_h2cu111_E_all_v0.png?raw=true" width="500">
+
 ```py
 
 
 
 ```
 <img src="https://github.com/wgst/ml-gas-surface/blob/main/docs/images/plot_PC_distances_h2cu111_E_all_v0_no_cen.png?raw=true" width="500">
+
 ```py
 
 
