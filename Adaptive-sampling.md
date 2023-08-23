@@ -7,6 +7,7 @@ The adaptive sampling procedure for gas-surface dynamics is described [here](htt
 ## High-energy structure search
 
 ## Clustering
+### Import database with high-error structures
 
 ```py
 import matplotlib
@@ -14,12 +15,16 @@ import matplotlib.pyplot as plt
 from ase.io import write, read
 import numpy as np
 
-db_p = 'output_h2cu111_example.db'
+db_p = 'output_h2cu111_example.db' # Input db path
 db_out_p = 'h2cu_clust_centr.xyz' # Path for saving cluster centres
 ncluster = 80 # Number of clusters (final structures that will be added to our database)
 # Read all high error structures
 struct_all = read(f'{db_p}@:')
+```
 
+### Define descriptors (inverse distances)
+
+```py
 dist_all = []
 H2_dist = np.zeros((len(struct_all),3))
 # For H2 get the minimum distance to all atoms
@@ -42,12 +47,14 @@ for i in range(len(dist_all)):
 
 # We will use invd[:,-2:], which refers to the inverse distances between both H atoms and all atoms
 invd_reduced = invd[:,-2:]
-
 invd = invd.reshape(len(dist_all),natoms*natoms)
 invd_reduced = invd_reduced.reshape(len(dist_all),-1)
-
 descr = invd_reduced
+```
 
+### Use PCA for dimension reduction (optional)
+
+```py
 from sklearn.decomposition import PCA
 
 pca = PCA(n_components=10)
@@ -98,7 +105,6 @@ indices = km.fit_predict(descr)
 ### Finding centers of clusters
 
 ```py
-
 from sklearn.metrics.pairwise import pairwise_distances_argmin
 
 centroid = kmeans.cluster_centers_
@@ -120,7 +126,11 @@ write(db_out_p, geometries)
 
 H2_centers = np.array(H2_centers)
 X_centers = np.array(X_centers)
+```
 
+### Plotting the final centers within PCs
+
+```py
 fig, ax = plt.subplots(1, 1)
 
 ax.scatter(X_new[:,0], X_new[:,1],c=indices, edgecolors='white', linewidths=0.4, label="datapoints", alpha=0.8)
@@ -134,7 +144,9 @@ fig.set_figwidth(6.0)
 
 plt.show()
 ```
-<img src="https://github.com/wgst/ml-gas-surface/blob/main/docs/images/plot_PC1PC2_h2cu111_E_all_v0_no_cen.png?raw=true" width="500">
+<img src="https://github.com/wgst/ml-gas-surface/blob/main/docs/images/plot_PC1PC2_h2cu111_E_all_v0.png?raw=true" width="500">
+
+### Plotting centers of clusters within H-H and H1-Cu distances
 
 ```py
 
@@ -152,20 +164,8 @@ fig.set_figwidth(6.0)
 plt.show()
 
 ```
-<img src="https://github.com/wgst/ml-gas-surface/blob/main/docs/images/plot_PC1PC2_h2cu111_E_all_v0.png?raw=true" width="500">
-
-```py
 
 
-
-```
-<img src="https://github.com/wgst/ml-gas-surface/blob/main/docs/images/plot_PC_distances_h2cu111_E_all_v0_no_cen.png?raw=true" width="500">
-
-```py
-
-
-
-```
 <img src="https://github.com/wgst/ml-gas-surface/blob/main/docs/images/plot_PC_distances_h2cu111_E_all_v0.png?raw=true" width="500">
 
 
