@@ -3,3 +3,13 @@ The adaptive sampling procedure for gas-surface dynamics is described [here](htt
 
 
 <img src="https://github.com/wgst/ml-gas-surface/blob/main/docs/images/adaptive_sampling_scheme.pdf?raw=true" width="500">
+
+<img src="https://github.com/wgst/ml-gas-surface/blob/main/docs/images/adaptive_sampling_scheme.pdf?raw=true" width="500">
+<img src="https://github.com/wgst/ml-gas-surface/blob/main/docs/images/adaptive_sampling_scheme.pdf?raw=true" width="500">
+<img src="https://github.com/wgst/ml-gas-surface/blob/main/docs/images/adaptive_sampling_scheme.pdf?raw=true" width="500">
+
+plot_PC_distances_h2cu111_E_all_v0_no_cen.pdf
+plot_PC_distances_h2cu111_E_all_v0.pdf
+plot_PC1PC2_h2cu111_E_all_v0_no_cen.pdf
+plot_PC1PC2_h2cu111_E_all_v0.pdf
+plot_PCA_h2cu111_E_all_v0.pdf
