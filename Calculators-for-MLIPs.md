@@ -6,7 +6,7 @@ Instructions on how to run the MD simulations within the [https://github.com/NQC
 
 ## SchNet
 
-`using NQCDynamics
+```using NQCDynamics
 using PyCall
 using NQCModels
 
@@ -40,7 +40,7 @@ atoms, positions, cell = NQCDynamics.convert_from_ase_atoms(ase_atoms)
 
 println("Load ML models and initialize the simulation...")
 pes_model = schnet_model_pes(pes_model_path, ase_atoms)
-sim = Simulation{Classical}(atoms, pes_model, cell=cell)`
+sim = Simulation{Classical}(atoms, pes_model, cell=cell)```
 
 
 
@@ -50,7 +50,7 @@ sim = Simulation{Classical}(atoms, pes_model, cell=cell)`
 
 
 ## PaiNN
-`using NQCDynamics
+```using NQCDynamics
 using PyCall
 using NQCModels
 
@@ -86,4 +86,4 @@ cutoff = 4.0  # Angstrom (units used in model)
 println("Load ML models and initialize the simulation...")
 pes_model = painn_model_pes(pes_model_path, ase_atoms, cutoff)
 sim = Simulation{Classical}(atoms, pes_model, cell=cell)
-`
+```
